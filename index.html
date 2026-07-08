@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Calculadora interactiva para estimar el ROI de una automatizacion con IA."
+    />
+    <title>AI Automation ROI Lab</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Automation ROI Lab</p>
+          <h1>Calcula si una automatizacion IA merece la pena antes de construirla.</h1>
+          <p class="hero-text">
+            Un mini simulador para traducir horas manuales, errores y coste de desarrollo
+            en una decision clara: automatizar ahora, esperar o redisenar el proceso.
+          </p>
+          <div class="hero-actions">
+            <a href="#calculator" class="button primary">Simular ROI</a>
+            <a href="#summary" class="button secondary">Ver resultado</a>
+          </div>
+        </div>
+
+        <div class="signal-panel" aria-label="Resumen visual del sistema">
+          <div class="orbit">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+          <div class="metric-card">
+            <span>Decision</span>
+            <strong id="heroDecision">Automatizar</strong>
+          </div>
+          <div class="metric-card">
+            <span>Payback</span>
+            <strong id="heroPayback">2.4 meses</strong>
+          </div>
+          <div class="metric-card">
+            <span>Ahorro anual</span>
+            <strong id="heroSavings">18.240 EUR</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="workspace" id="calculator">
+        <form class="control-panel" id="roiForm">
+          <div class="panel-heading">
+            <p class="eyebrow">Inputs</p>
+            <h2>Datos del proceso</h2>
+          </div>
+
+          <label>
+            Horas manuales por semana
+            <input type="range" min="1" max="80" value="18" id="hours" />
+            <output id="hoursOut">18 h</output>
+          </label>
+
+          <label>
+            Coste/hora del equipo
+            <input type="range" min="10" max="120" value="35" id="hourlyCost" />
+            <output id="hourlyCostOut">35 EUR</output>
+          </label>
+
+          <label>
+            Errores evitables al mes
+            <input type="range" min="0" max="40" value="8" id="errors" />
+            <output id="errorsOut">8</output>
+          </label>
+
+          <label>
+            Coste medio por error
+            <input type="range" min="5" max="500" value="90" id="errorCost" />
+            <output id="errorCostOut">90 EUR</output>
+          </label>
+
+          <label>
+            Coste de implementar la automatizacion
+            <input type="range" min="500" max="20000" step="250" value="4500" id="buildCost" />
+            <output id="buildCostOut">4.500 EUR</output>
+          </label>
+
+          <label>
+            Mantenimiento mensual
+            <input type="range" min="0" max="2000" step="50" value="250" id="maintenance" />
+            <output id="maintenanceOut">250 EUR</output>
+          </label>
+        </form>
+
+        <section class="result-panel" id="summary" aria-live="polite">
+          <div class="panel-heading">
+            <p class="eyebrow">Output</p>
+            <h2 id="decisionTitle">Automatizar ahora</h2>
+          </div>
+
+          <div class="score-ring">
+            <svg viewBox="0 0 160 160" role="img" aria-label="Puntuacion ROI">
+              <circle cx="80" cy="80" r="68" class="track"></circle>
+              <circle cx="80" cy="80" r="68" class="progress" id="scoreCircle"></circle>
+            </svg>
+            <div>
+              <strong id="scoreValue">84</strong>
+              <span>score</span>
+            </div>
+          </div>
+
+          <div class="result-grid">
+            <article>
+              <span>Ahorro mensual</span>
+              <strong id="monthlySavings">1.520 EUR</strong>
+            </article>
+            <article>
+              <span>Ahorro anual</span>
+              <strong id="annualSavings">18.240 EUR</strong>
+            </article>
+            <article>
+              <span>Payback</span>
+              <strong id="payback">2.4 meses</strong>
+            </article>
+            <article>
+              <span>ROI 12 meses</span>
+              <strong id="roi">306%</strong>
+            </article>
+          </div>
+
+          <div class="advice">
+            <h3>Recomendacion</h3>
+            <p id="adviceText">
+              Este proceso tiene suficiente volumen y coste oculto para justificar una
+              automatizacion. Empieza por un MVP con logs y revision humana.
+            </p>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
